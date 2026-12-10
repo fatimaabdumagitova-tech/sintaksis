@@ -55,10 +55,12 @@ p{margin:0}
 .paper::after{content:"";position:absolute;top:0;bottom:0;left:104px;width:3px;background:var(--margin);opacity:.75;pointer-events:none}
 
 /* предложение */
-.sent{position:absolute;display:flex;flex-wrap:wrap;align-content:center;align-items:flex-end;font-family:"Propisi",cursive;color:var(--ink);line-height:1}
-.w{position:relative;display:inline-block;padding:.95em 0 .5em;margin-right:.3em;line-height:1;white-space:nowrap;
+.sent{position:absolute;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;font-family:"Propisi",cursive;color:var(--ink);line-height:1}
+.w{position:relative;display:inline-block;height:var(--L,2.45em);padding:calc(var(--B,1.75em) - .8em) 0 0;margin-right:.3em;line-height:1;white-space:nowrap;
   -webkit-text-stroke:1.7px currentColor;paint-order:stroke fill;-webkit-user-select:none;user-select:none}
 .w:last-of-type{margin-right:0}
+.nb{display:inline-flex;flex-wrap:nowrap;align-items:flex-start;white-space:nowrap}
+.nb .w:last-of-type{margin-right:.3em}
 .act .w{cursor:pointer}
 .w .tx{display:inline-block;border-radius:.14em;transition:background .2s,box-shadow .2s;padding:0 .03em}
 .w .pn{display:inline-block}
@@ -71,24 +73,27 @@ p{margin:0}
 .w.sel .tx,.act .w.sel:hover .tx{background:#FFE14A;box-shadow:0 0 0 .05em #E0B400}
 .w.bad{animation:shake .35s}
 .w.bad .tx{color:var(--red)}
-.w .ps{position:absolute;left:-.6em;right:-.6em;top:1.45em;text-align:center;font-size:.42em;line-height:1;white-space:nowrap;pointer-events:none;-webkit-text-stroke:.9px currentColor}
+.w .ps{position:absolute;left:-.6em;right:-.6em;top:calc(var(--B,0px) - .926 * var(--f,0px));text-align:center;font-size:.32em;line-height:1;white-space:nowrap;pointer-events:none;-webkit-text-stroke:.9px currentColor}
 .w .ps:empty{display:none}
 .w .ps.new{animation:pop .3s}
-.chr{display:inline-block;font-size:.56em;line-height:1;padding:0 0 1.05em .4em;white-space:nowrap;-webkit-text-stroke:1.1px currentColor;paint-order:stroke fill;animation:pop .35s}
-.chr.cb{padding-left:.5em}
-.bslot{display:inline-flex;align-items:center;justify-content:center;min-width:3.9em;height:1.3em;padding:0 .2em;margin:0 .08em;border:.06em dashed #9EB0E6;border-radius:.22em;background:#ffffffb0;color:var(--ink);cursor:pointer;transition:background .2s}
+.chr{display:inline-block;font-size:.56em;line-height:1;height:var(--L,auto);padding:calc(var(--B,1.4em) - .8em) 0 0;margin-right:.35em;white-space:nowrap;-webkit-text-stroke:1.1px currentColor;paint-order:stroke fill;animation:pop .35s}
+.chr.cb,.chr.c0{margin-left:.5em}
+.chr.rsv{visibility:hidden;animation:none}
+.brk{flex-basis:100%;height:0;width:0}
+.nsch .mk{width:1.6em;height:.5625em;margin:0 .12em;vertical-align:-.04em}
+.nsch .sp{-webkit-text-stroke:1.1px currentColor}
+.bslot{display:inline-flex;align-items:flex-start;justify-content:center;vertical-align:baseline;min-width:3.9em;height:1.24em;padding:.14em .2em 0;margin:-.2em .08em 0;border:.06em dashed #9EB0E6;border-radius:.22em;background:#ffffffb0;color:var(--ink);cursor:pointer;transition:background .2s}
 .bslot.fill{border-style:solid;border-color:#7EA2F2;background:#fff}
 .bslot.drop{background:#FFF3B0;border-color:#E0B400;border-style:solid}
 .bslot.ok{border-color:var(--g);background:#E3F9EC}
 .bslot.bad{border-color:var(--red);border-style:solid;background:#FFE3E6;color:var(--red);animation:shake .35s}
-.chr.done .bslot{border-color:transparent;background:none;min-width:0;padding:0;margin:0;cursor:default}
+.chr.done .bslot{border-color:transparent;background:none;min-width:0;padding:0;margin:-.06em 0 0;cursor:default}
 .arcs{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .arcs text{font-family:"Propisi",cursive;paint-order:stroke;stroke:var(--paper);stroke-width:9px;stroke-linejoin:round}
 
 /* ---------- меню ---------- */
 #banner{position:absolute;left:0;right:0;top:0;height:184px}
 #bsent{left:128px;right:430px;top:0;bottom:0}
-#bsent .w{padding:.3em 0 .5em}
 #legend{position:absolute;right:28px;top:14px;bottom:14px;width:370px;display:flex;flex-direction:column;justify-content:space-between;
   background:#fffffff0;border:3px solid var(--bd);border-radius:22px;padding:10px 18px}
 #legend div{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:800;color:var(--nav)}
@@ -119,11 +124,11 @@ p{margin:0}
 #freeBtn .fgo{height:58px;padding:0 26px;border-radius:20px;background:var(--y);color:#3A2A00;font-size:26px;font-weight:900;display:flex;align-items:center;box-shadow:0 5px 0 #B88A00;flex:none}
 
 /* ---------- чистый лист ---------- */
-#fbook{position:absolute;left:0;right:0;top:0;height:498px}
+#fbook{position:absolute;left:0;top:0;bottom:0;width:1126px}
 #ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:2}
 #free.er #ink{cursor:cell}
 #fph{position:absolute;left:130px;top:24px;font-family:"Propisi",cursive;font-size:34px;color:#B5C3EA;margin:0;pointer-events:none}
-#fpanel{position:absolute;left:0;right:0;top:512px;bottom:0;background:var(--soft);border:3px solid var(--bd);border-radius:28px;padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+#fpanel{position:absolute;left:1142px;right:0;top:0;bottom:0;background:var(--soft);border:3px solid var(--bd);border-radius:28px;padding:14px 14px;display:flex;flex-direction:column;gap:10px}
 #fpanel .frow{display:flex;align-items:center;gap:10px}
 .ftool,.fact{height:62px;padding:0 16px;border-radius:20px;background:#fff;border:3px solid var(--bd);box-shadow:0 5px 0 #DDE3F7;font-size:21px;font-weight:800;color:var(--nav);
   display:flex;align-items:center;gap:8px;flex:none}
@@ -134,17 +139,19 @@ p{margin:0}
 .ftool:active,.fact:active{transform:translateY(3px)}
 .fact.warn{background:#FFE3E6;border-color:var(--red);color:#A41D3B}
 .fact:disabled{opacity:.45;cursor:default}
-#fmsg{flex:1;min-width:0;margin:0 4px;font-size:19px;font-weight:800;color:#5A64A8;line-height:1.2}
+#fmsg{flex:none;min-height:44px;margin:0 4px;font-size:17px;font-weight:800;color:#5A64A8;line-height:1.2}
 #ftabs{display:flex;border-radius:18px;overflow:hidden;border:3px solid var(--bd);flex:none}
-#ftabs button{height:52px;padding:0 16px;font-size:20px;font-weight:800;background:#E3E8FB;color:#5A64A8}
+#ftabs button{flex:1 1 0;min-width:0;height:54px;padding:0 3px;font-size:14px;line-height:1.1;font-weight:800;background:#E3E8FB;color:#5A64A8}
 #ftabs button.on{background:var(--title);color:#fff}
-#fpanel .ftop .ftool,#fpanel .ftop .fact{height:52px;font-size:19px;padding:0 13px}
+#fpanel .fbot{display:flex;gap:8px;margin-top:auto;flex:none}
+#fpanel .fbot .ftool,#fpanel .fbot .fact{flex:1 1 auto;justify-content:center;height:52px;font-size:16px;padding:0 5px;gap:4px}
 #fbody{display:flex;flex-direction:column;gap:8px}
-#fbody .frow{display:flex;gap:8px;align-items:stretch}
-.ftool.ln{width:208px;height:68px}
-.fst{width:178px;height:68px;border-radius:18px;border:3px solid #fff;box-shadow:0 4px 0 #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:none;color:var(--nav)}
-.fst b{font-family:"Propisi",cursive;font-size:36px;font-weight:400;line-height:1;color:var(--ink);-webkit-text-stroke:1px currentColor;paint-order:stroke fill;white-space:nowrap}
-.fst small{font-size:13px;font-weight:800;color:#4F5A93;white-space:nowrap}
+#fbody .frow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.ftool.ln{width:calc(50% - 4px);height:62px;font-size:16px}
+.ftool.ln svg{width:110px}
+.fst{width:calc(33.333% - 6px);height:58px;border-radius:18px;border:3px solid #fff;box-shadow:0 4px 0 #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:none;color:var(--nav)}
+.fst b{font-family:"Propisi",cursive;font-size:25px;font-weight:400;line-height:1;color:var(--ink);-webkit-text-stroke:1px currentColor;paint-order:stroke fill;white-space:nowrap}
+.fst small{font-size:10px;font-weight:800;color:#4F5A93;line-height:1.05;text-align:center;padding:0 2px}
 .fst.k1{background:#FFE89A}.fst.k2{background:#FFD0DC}.fst.k3{background:#C8F7E8}.fst.k4{background:#E4DAFF}.fst.k5{background:#D3E6FF}.fst.k6{background:#FFFFFF;border-color:var(--bd)}
 .fst.on{border-color:#2B1CC4;box-shadow:0 4px 0 #2B1CC4;position:relative}
 .fst.on::after{content:"✓";position:absolute;top:-10px;right:-8px;width:26px;height:26px;border-radius:50%;background:#2B1CC4;color:#fff;font:900 16px/26px var(--font);text-align:center}
@@ -152,43 +159,40 @@ p{margin:0}
 .fst.newb{background:#fff;border:3px dashed #9EB0E6;color:var(--title);font-size:18px;font-weight:900;box-shadow:none}
 #head.wk.fr #title{font-size:30px}
 #fpanel .frow{flex:none}
-.fst.k5{width:200px}
-.fst.k5 small{font-size:12.5px}
 
 /* ---------- рабочий экран ---------- */
-#book{position:absolute;left:0;right:0;top:0;height:330px}
-#work.sb #book{height:250px}
-#sent{left:126px;right:34px;top:0;bottom:0}
+#book{position:absolute;left:0;top:0;bottom:0;width:1126px}
+#sent{left:124px;right:28px;top:0;bottom:0}
 #spk{position:absolute;left:22px;top:16px;width:62px;height:62px;border-radius:50%;background:#6B4CFF;color:#fff;font-size:28px;box-shadow:0 4px 0 #3B22A8;z-index:3}
-#panel{position:absolute;left:0;right:0;top:346px;bottom:0;background:var(--soft);border:3px solid var(--bd);border-radius:28px;
-  padding:14px 20px 16px;display:flex;flex-direction:column;gap:12px}
-#work.sb #panel{top:266px}
-.trow{display:flex;align-items:center;gap:12px;min-height:56px;flex:none}
-#task{flex:1;font-size:32px;font-weight:900;line-height:1.15;color:var(--nav)}
+#panel{position:absolute;left:1142px;right:0;top:0;bottom:0;background:var(--soft);border:3px solid var(--bd);border-radius:28px;
+  padding:14px 14px;display:flex;flex-direction:column;gap:12px}
+.hrow{display:flex;flex-wrap:wrap;gap:8px;flex:none}
+.hrow .abtn{flex:1 1 auto;white-space:nowrap}
+#task{flex:none;font-size:25px;font-weight:900;line-height:1.15;color:var(--nav)}
 #task q{quotes:"«" "»";color:var(--red)}
-.abtn{height:54px;padding:0 18px;border-radius:18px;font-size:22px;font-weight:800;background:#fff;border:3px solid var(--bd);color:var(--title);flex:none;box-shadow:0 4px 0 #DDE3F7}
+.abtn{height:48px;padding:0 8px;border-radius:16px;font-size:18px;font-weight:800;background:#fff;border:3px solid var(--bd);color:var(--title);flex:none;box-shadow:0 4px 0 #DDE3F7}
 .abtn.on{background:var(--y);border-color:#E0B400;color:#3A2A00;box-shadow:0 4px 0 #B88A00}
 .abtn[hidden]{display:none}
-#ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;flex:none}
+#ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;flex:none}
 #ctl:empty{display:none}
-.tool{width:246px;height:100px;border-radius:22px;background:#fff;border:3px solid var(--bd);box-shadow:0 5px 0 #DDE3F7;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:25px;font-weight:900;color:var(--nav)}
+.tool{width:calc(50% - 5px);height:78px;border-radius:22px;background:#fff;border:3px solid var(--bd);box-shadow:0 5px 0 #DDE3F7;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:900;color:var(--nav)}
 .tool.on{background:var(--y);border-color:#E0B400;box-shadow:0 5px 0 #B88A00}
 .tool:active,.opt:active,.qopt:active,.scard:active{transform:translateY(3px)}
 .tool.blink{animation:shake .35s}
-.tool.pt{width:174px;height:88px;gap:0}
-.tool.pt b{font-family:"Propisi",cursive;font-size:44px;font-weight:400;line-height:1;color:var(--ink);-webkit-text-stroke:1.2px currentColor;paint-order:stroke fill}
-.tool.pt small{font-size:15px;font-weight:800;color:#5A64A8;margin-top:2px}
-#head.wk #title{font-size:40px}
+.tool.pt{width:calc(33.333% - 7px);height:72px;gap:0}
+.tool.pt b{font-family:"Propisi",cursive;font-size:36px;font-weight:400;line-height:1;color:var(--ink);-webkit-text-stroke:1.2px currentColor;paint-order:stroke fill}
+.tool.pt small{font-size:12px;font-weight:800;color:#5A64A8;margin-top:2px}
+#head.wk #title{font-size:38px}
 #segs.many{gap:3px}
-#segs.many i{width:10px;height:16px;border-radius:5px}
+#segs.many i{width:7px;height:16px;border-radius:4px}
 #segs.many i.cur{background:var(--title);box-shadow:none}
-#cmode{display:flex;border-radius:18px;overflow:hidden;border:3px solid var(--bd);flex:none}
+#cmode{display:flex;border-radius:18px;overflow:hidden;border:3px solid var(--bd);flex:1 1 auto}
 #cmode[hidden]{display:none}
-#cmode button{height:48px;padding:0 15px;font-size:21px;font-weight:800;background:#E3E8FB;color:#5A64A8}
+#cmode button{flex:1;height:46px;padding:0 6px;font-size:16px;white-space:nowrap;font-weight:800;background:#E3E8FB;color:#5A64A8}
 #cmode button.on{background:var(--y);color:#3A2A00}
-.pchip{height:70px;min-width:210px;padding:0 26px;border-radius:24px;border:3px solid #fff;box-shadow:0 6px 0 #0002;font-family:"Propisi",cursive;font-size:48px;line-height:1;
-  color:var(--ink);-webkit-text-stroke:1.2px currentColor;paint-order:stroke fill;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.pchip{flex:1 1 auto;height:58px;min-width:0;padding:0 10px;border-radius:24px;border:3px solid #fff;box-shadow:0 6px 0 #0002;font-family:"Propisi",cursive;font-size:48px;line-height:1;
+  color:var(--ink);-webkit-text-stroke:1.2px currentColor;paint-order:stroke fill;touch-action:none;cursor:grab;font-size:38px;-webkit-user-select:none;user-select:none}
 .pchip.c1{background:#FFE89A}.pchip.c2{background:#FFD0DC}.pchip.c3{background:#C8F7E8}.pchip.c4{background:#E4DAFF}.pchip.c5{background:#D3E6FF}
 .pchip.sel{border-color:#2B1CC4;box-shadow:0 6px 0 #2B1CC455}
 .pchip.ok{background:#C9F5DC;border-color:var(--g);box-shadow:0 6px 0 #13864B}
@@ -196,24 +200,27 @@ p{margin:0}
 .pchip:disabled{opacity:.45;cursor:default}
 .pchip.lifted{opacity:.35}
 .ghost{position:absolute!important;z-index:60;pointer-events:none;margin:0;transform:translate(-50%,-50%) rotate(-3deg) scale(1.06);opacity:.95}
-#work.sb .opt{height:50px;font-size:23px}
-#work.sb .ctlcol{gap:8px}
-.tool i{font-style:normal;font-size:16px;font-weight:800;color:#6B76A8;margin-left:4px}
-.grp{display:flex;align-items:center;gap:14px}
-.grp>b{width:310px;font-size:25px;font-weight:900;flex:none}
-#work.sb .grp>b{width:330px}
-.seg{display:flex;gap:10px;flex-wrap:wrap}
-.opt{height:58px;padding:0 24px;border-radius:20px;background:#fff;border:3px solid var(--bd);box-shadow:0 5px 0 #DDE3F7;font-size:25px;font-weight:800;color:var(--nav)}
+.tool i{font-style:normal;font-size:14px;font-weight:800;color:#6B76A8;margin-left:4px}
+.grp{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.grp>b{font-size:19px;font-weight:900}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg>button{flex:1 1 auto}
+.opt{height:46px;padding:0 8px;border-radius:20px;background:#fff;border:3px solid var(--bd);box-shadow:0 5px 0 #DDE3F7;font-size:19px;font-weight:800;color:var(--nav)}
+.ctlcol.pass{gap:7px}
+.ctlcol.pass .grp{gap:3px}
+.ctlcol.pass .grp>b{font-size:17px;line-height:1.15}
+.ctlcol.pass .seg{gap:6px}
+.ctlcol.pass .opt{height:38px;font-size:17px;padding:0 6px;border-radius:16px;box-shadow:0 4px 0 #DDE3F7}
 .opt.on{background:var(--y);border-color:#E0B400;box-shadow:0 5px 0 #B88A00}
 .opt.ok{background:#C9F5DC;border-color:var(--g);box-shadow:0 5px 0 #13864B;color:#0B3B22}
 .opt.bad{background:#FFE3E6;border-color:var(--red);box-shadow:0 5px 0 #A41D4E;animation:shake .35s}
 .opt:disabled{cursor:default}
 .ctlcol{display:flex;flex-direction:column;gap:12px;width:100%}
-.qopt{height:84px;min-width:250px;padding:0 26px;border-radius:24px;background:#fff;border:3px solid var(--bd);box-shadow:0 5px 0 #DDE3F7;
-  font-family:"Propisi",cursive;font-size:50px;line-height:1;color:var(--ink);-webkit-text-stroke:1.2px currentColor;paint-order:stroke fill}
+.qopt{flex:1 1 calc(50% - 5px);height:70px;min-width:0;padding:0 10px;border-radius:24px;background:#fff;border:3px solid var(--bd);box-shadow:0 5px 0 #DDE3F7;
+  font-family:"Propisi",cursive;font-size:32px;line-height:1;color:var(--ink);-webkit-text-stroke:1.2px currentColor;paint-order:stroke fill}
 .qopt.bad{background:#FFE3E6;border-color:var(--red);box-shadow:0 5px 0 #A41D4E;animation:shake .35s;opacity:.55}
 .qopt.ok{background:#C9F5DC;border-color:var(--g);box-shadow:0 5px 0 #13864B}
-.chip{height:62px;padding:0 24px;border-radius:31px;background:#fff;border:3px solid var(--bd);box-shadow:0 5px 0 #DDE3F7;font-size:25px;font-weight:800;color:var(--nav);display:flex;align-items:center;gap:10px}
+.chip{width:100%;height:52px;padding:0 12px;border-radius:31px;background:#fff;border:3px solid var(--bd);box-shadow:0 5px 0 #DDE3F7;font-size:19px;font-weight:800;color:var(--nav);display:flex;align-items:center;gap:8px}
 .chip::before{content:"";width:26px;height:26px;border-radius:8px;border:3px solid var(--bd);background:#fff;flex:none}
 .chip.ok{background:#C9F5DC;border-color:var(--g);box-shadow:0 5px 0 #13864B}
 .chip.ok::before{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;border-color:var(--g)}
@@ -221,19 +228,19 @@ p{margin:0}
 .chip:disabled{cursor:default}
 .chip.on{background:var(--y);border-color:#E0B400;box-shadow:0 5px 0 #B88A00}
 .chip.on::before{background:#2B1CC4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;border-color:#2B1CC4}
-.scards{display:flex;gap:14px;width:100%}
-.scard{flex:1;min-width:0;overflow:hidden;height:118px;border-radius:24px;background:#fff;border:3px solid var(--bd);box-shadow:0 5px 0 #DDE3F7;display:flex;align-items:center;justify-content:center;padding:0 10px;position:relative}
+.scards{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.scard{min-width:0;overflow:hidden;height:84px;border-radius:24px;background:#fff;border:3px solid var(--bd);box-shadow:0 5px 0 #DDE3F7;display:flex;align-items:center;justify-content:center;padding:0 10px;position:relative}
 .scard .lt{position:absolute;left:12px;top:6px;font-size:18px;font-weight:900;color:#8A93C4}
 .scard.bad{background:#FFE3E6;border-color:var(--red);box-shadow:0 5px 0 #A41D4E;animation:shake .35s;opacity:.6}
 .scard.ok{background:#C9F5DC;border-color:var(--g);box-shadow:0 5px 0 #13864B}
 .sch{display:flex;align-items:center;gap:9px;font-size:36px;font-weight:900;color:var(--ink);white-space:nowrap;transform-origin:center}
 .sch .sp{font-size:36px;line-height:1}
 .frow{flex:1;display:flex;align-items:center;gap:18px;min-height:0}
-#fb{flex:1;font-size:27px;font-weight:800;line-height:1.3;color:#12804A;max-height:100%;overflow:hidden}
+#fb{flex:1 1 auto;min-height:0;margin:0;font-size:22px;font-weight:800;line-height:1.28;color:#12804A;overflow:hidden}
 #fb.bad{color:#C8243E}
 #fb.n{color:var(--nav)}
 #fb .hs{display:inline-flex;align-items:center;gap:0;font-size:30px;vertical-align:middle;margin-left:6px;padding:2px 14px;border-radius:16px;background:#fff;border:3px solid var(--bd);color:var(--ink)}
-#next{height:78px;padding:0 38px;border-radius:26px;background:linear-gradient(#5CE39A,#27D07A);color:#0B3B22;font-size:32px;font-weight:900;box-shadow:0 6px 0 #13864B;flex:none;animation:pop .25s}
+#next{width:100%;height:66px;padding:0 20px;border-radius:26px;background:linear-gradient(#5CE39A,#27D07A);color:#0B3B22;font-size:28px;font-weight:900;box-shadow:0 6px 0 #13864B;flex:none;animation:pop .25s}
 #next.chk{background:linear-gradient(#FFE97A,#FFD43B);color:#3A2A00;box-shadow:0 6px 0 #B88A00}
 #next[hidden]{display:none}
 #next:active{transform:translateY(4px);box-shadow:0 2px 0 #13864B}
@@ -245,7 +252,7 @@ p{margin:0}
 .card h2{margin:0 0 12px;font-family:"Rubik",var(--font);font-size:42px;font-weight:900;color:var(--title)}
 #memoM .card{width:1520px;max-height:860px;padding:20px 28px}
 .memo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px;font-size:20px;font-weight:600;line-height:1.3}
-.memo div{background:var(--soft);border-radius:18px;padding:12px 16px}
+.memo div{background:var(--soft);border-radius:18px;padding:10px 16px}
 .memo b{color:var(--title)}
 .memo .mh{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:900;color:var(--title);margin-bottom:4px}
 .memo .r{color:var(--red);font-weight:800}
@@ -267,8 +274,8 @@ p{margin:0}
 .big.p{background:#8B6BFF;color:#fff}
 .big.w{background:#fff;color:var(--title);border:3px solid var(--bd)}
 .big[hidden]{display:none}
-#toast{position:absolute;left:50%;top:612px;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;z-index:35;
-  background:linear-gradient(#D7FF3C,#9BE51A);color:#1F3A00;font-size:52px;font-weight:900;padding:14px 54px;border-radius:44px;box-shadow:0 8px 0 #5E8F00;transition:all .2s}
+#toast{position:absolute;left:1371px;top:690px;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;z-index:35;
+  background:linear-gradient(#D7FF3C,#9BE51A);color:#1F3A00;font-size:30px;font-weight:900;padding:10px 24px;border-radius:32px;white-space:nowrap;box-shadow:0 8px 0 #5E8F00;transition:all .2s}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .conf{position:absolute;width:14px;height:22px;top:-30px;z-index:50;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(980px) rotate(720deg)}}
@@ -321,12 +328,10 @@ p{margin:0}
   <div class="scr" id="free">
     <div id="fbook" class="paper"><p id="fph">Запиши здесь предложение из учебника</p><svg id="ink" aria-label="Чистый лист: пиши ручкой, подчёркивай линиями, подписывай части речи"></svg></div>
     <div id="fpanel">
-      <div class="frow ftop">
-        <div id="ftabs"><button data-tab="write">✏️ Пишу и подчёркиваю</button><button data-tab="pos">Части речи</button><button data-tab="chr">Характеристика</button></div>
-        <p id="fmsg"></p>
-        <button class="ftool" data-t="eraser">🧽 Ластик</button><button class="fact" id="fUndo">↶ Отменить</button><button class="fact" id="fClear">🗑 Стереть всё</button>
-      </div>
+      <div id="ftabs"><button data-tab="write">✏️ Пишу и подчёркиваю</button><button data-tab="pos">Части речи</button><button data-tab="chr">Характеристика</button></div>
+      <p id="fmsg"></p>
       <div id="fbody"></div>
+      <div class="fbot"><button class="ftool" data-t="eraser">🧽 Ластик</button><button class="fact" id="fUndo">↶ Отменить</button><button class="fact" id="fClear">🗑 Стереть всё</button></div>
     </div>
   </div>
 
@@ -337,17 +342,15 @@ p{margin:0}
       <div id="sent" class="sent"></div>
     </div>
     <div id="panel">
-      <div class="trow">
-        <p id="task"></p>
+      <p id="task"></p>
+      <div class="hrow">
         <button class="abtn" id="askQ" title="Нажми, а потом нажми на слово">❓ Задать вопрос</button>
         <span id="cmode" hidden><button data-m="btn">✨ Готовые</button><button data-m="pen">✋ Ручкой</button></span>
         <button class="abtn" id="tip">💡 Подсказка</button>
       </div>
       <div id="ctl"></div>
-      <div class="frow">
-        <p id="fb" role="status" aria-live="polite"></p>
-        <button id="next" hidden>Дальше →</button>
-      </div>
+      <p id="fb" role="status" aria-live="polite"></p>
+      <button id="next" hidden>Дальше →</button>
     </div>
   </div>
 
@@ -422,7 +425,19 @@ var STAGES=[
   {t:"Ребята построили крепость.",r:"S кто?|P0 что сделали?|O1 что?"},
   {t:"Ночью выпал снег.",r:"A1 когда?|P2 что сделал?|S что?"},
   {t:"Мама испекла вкусный пирог.",r:"S кто?|P0 что сделала?|D3 какой?|O1 что?"},
-  {t:"Птицы улетели на юг.",r:"S кто?|P0 что сделали?|^3|A1 куда?"}
+  {t:"Птицы улетели на юг.",r:"S кто?|P0 что сделали?|^3|A1 куда?"},
+  {t:"Солнце светит ярко.",r:"S что?|P0 что делает?|A1 как?"},
+  {t:"Зайчик спрятался под кустом.",r:"S кто?|P0 что сделал?|^3|A1 где?"},
+  {t:"Вечером пошёл дождь.",r:"A1 когда?|P2 что сделал?|S что?"},
+  {t:"Мальчик читает книгу.",r:"S кто?|P0 что делает?|O1 что?"},
+  {t:"Бабушка вяжет тёплые носки.",r:"S кто?|P0 что делает?|D3 какие?|O1 что?"},
+  {t:"В лесу живёт медведь.",r:"^1|A2 где?|P3 что делает?|S кто?"},
+  {t:"Жёлтые листья падают.",r:"D1 какие?|S что?|P1 что делают?"},
+  {t:"Пёс громко лаял.",r:"S кто?|A2 как?|P0 что делал?"},
+  {t:"Утром запели птицы.",r:"A1 когда?|P2 что сделали?|S кто?"},
+  {t:"Мама купила молоко.",r:"S кто?|P0 что сделала?|O1 что?"},
+  {t:"Над рекой летают чайки.",r:"^1|A2 где?|P3 что делают?|S кто?"},
+  {t:"Дедушка посадил молодую яблоню.",r:"S кто?|P0 что сделал?|D3 какую?|O1 что?"}
  ]},
  {id:"1.3",cls:1,kind:"ask",short:"Задай вопрос",name:"Задай вопрос",sub:"какое слово поясняет главное",data:[
   {t:"Маленький котёнок спит.",r:"D1 какой?|S кто?|P1 что делает?"},
@@ -432,7 +447,19 @@ var STAGES=[
   {t:"Дети строят крепость.",r:"S кто?|P0 что делают?|O1 что?"},
   {t:"Мальчик гуляет во дворе.",r:"S кто?|P0 что делает?|^3|A1 где?"},
   {t:"Белые облака плывут.",r:"D1 какие?|S что?|P1 что делают?"},
-  {t:"Вчера мы ходили в парк.",r:"A2 когда?|S кто?|P1 что делали?|^4|A2 куда?"}
+  {t:"Вчера мы ходили в парк.",r:"A2 когда?|S кто?|P1 что делали?|^4|A2 куда?"},
+  {t:"Весёлый щенок бегает.",r:"D1 какой?|S кто?|P1 что делает?"},
+  {t:"Тихо падает снег.",r:"A1 как?|P2 что делает?|S что?"},
+  {t:"Утром проснулся ёжик.",r:"A1 когда?|P2 что сделал?|S кто?"},
+  {t:"Рыбка плавает в аквариуме.",r:"S кто?|P0 что делает?|^3|A1 где?"},
+  {t:"Девочка поливает цветы.",r:"S кто?|P0 что делает?|O1 что?"},
+  {t:"Яркое солнце светит.",r:"D1 какое?|S что?|P1 что делает?"},
+  {t:"Летом мы поедем на море.",r:"A2 когда?|S кто?|P1 что сделаем?|^4|A2 куда?"},
+  {t:"Белый лебедь плывёт.",r:"D1 какой?|S кто?|P1 что делает?"},
+  {t:"Мальчик быстро бежит.",r:"S кто?|A2 как?|P0 что делает?"},
+  {t:"Синяя птица села на ветку.",r:"D1 какая?|S кто?|P1 что сделала?|^4|A2 куда?"},
+  {t:"Вечером мама читает сказку.",r:"A2 когда?|S кто?|P1 что делает?|O2 что?"},
+  {t:"Старый дуб растёт у дороги.",r:"D1 какой?|S что?|P1 что делает?|^4|A2 где?"}
  ]},
  {id:"2.1",cls:2,kind:"full",short:"Разбор по членам",name:"Разбор по членам",sub:"главные и второстепенные члены",tools:["S","P","D","O","A"],data:[
   {t:"Рыжая белка грызёт орешки.",r:"D1 какая?|S кто?|P1 что делает?|O2 что?"},
@@ -442,7 +469,19 @@ var STAGES=[
   {t:"Мы весело играли с собакой.",r:"S кто?|A2 как?|P0 что делали?|^4|O2 с кем?"},
   {t:"Утром Маша поливает мамины цветы.",r:"A2 когда?|S кто?|P1 что делает?|D4 чьи?|O2 что?"},
   {t:"Лёгкие снежинки тихо падают на землю.",r:"D1 какие?|S что?|A3 как?|P1 что делают?|^5|A3 куда?"},
-  {t:"Наша кошка спит на тёплой печке.",r:"D1 чья?|S кто?|P1 что делает?|^5|D5 на какой?|A2 где?"}
+  {t:"Наша кошка спит на тёплой печке.",r:"D1 чья?|S кто?|P1 что делает?|^5|D5 на какой?|A2 где?"},
+  {t:"Маленький ёжик нашёл гриб.",r:"D1 какой?|S кто?|P1 что сделал?|O2 что?"},
+  {t:"Осенью птицы улетают в тёплые края.",r:"A2 когда?|S кто?|P1 что делают?|^5|D5 в какие?|A2 куда?"},
+  {t:"Дети построили во дворе горку.",r:"S кто?|P0 что сделали?|^3|A1 где?|O1 что?"},
+  {t:"Бабушка испекла внукам пирожки.",r:"S кто?|P0 что сделала?|O1 кому?|O1 что?"},
+  {t:"Белый снег укрыл землю.",r:"D1 какой?|S что?|P1 что сделал?|O2 что?"},
+  {t:"Мы внимательно слушали учителя.",r:"S кто?|A2 как?|P0 что делали?|O2 кого?"},
+  {t:"Весёлый ручей бежит с горы.",r:"D1 какой?|S что?|P1 что делает?|^4|A2 откуда?"},
+  {t:"Папа подарил сыну новый велосипед.",r:"S кто?|P0 что сделал?|O1 кому?|D4 какой?|O1 что?"},
+  {t:"Ночью на небе зажглись яркие звёзды.",r:"A3 когда?|^2|A3 где?|P5 что сделали?|D5 какие?|S что?"},
+  {t:"Лиса хитро смотрела на зайца.",r:"S кто?|A2 как?|P0 что делала?|^4|O2 на кого?"},
+  {t:"Котёнок пьёт тёплое молоко.",r:"S кто?|P0 что делает?|D3 какое?|O1 что?"},
+  {t:"Школьники посадили у школы молодые берёзки.",r:"S кто?|P0 что сделали?|^3|A1 где?|D5 какие?|O1 что?"}
  ]},
  {id:"2.2",cls:2,kind:"hom",short:"Однородные члены",name:"Однородные члены",sub:"с союзами и, а, но и без них",tools:["S","P","D","O","A"],data:[
   {t:"Дети бегают, прыгают и смеются.",r:"S кто?|P*0 что делают?|P*0 что делают?|-|P*0 что делают?"},
@@ -452,7 +491,19 @@ var STAGES=[
   {t:"На ёлке висели красные, синие, жёлтые шары.",r:"^1|A2 где?|P6 что делали?|D*6 какие?|D*6 какие?|D*6 какие?|S что?"},
   {t:"Бабушка связала шапку и варежки.",r:"S кто?|P0 что сделала?|O*1 что?|-|O*1 что?"},
   {t:"Летом мы отдыхали в деревне и на море.",r:"A2 когда?|S кто?|P1 что делали?|^4|A*2 где?|-|^7|A*2 где?"},
-  {t:"Маленький, но смелый ёжик прогнал лису.",r:"D*3 какой?|-|D*3 какой?|S кто?|P3 что сделал?|O4 кого?"}
+  {t:"Маленький, но смелый ёжик прогнал лису.",r:"D*3 какой?|-|D*3 какой?|S кто?|P3 что сделал?|O4 кого?"},
+  {t:"Зайцы, белки и лисы живут в лесу.",r:"S* кто?|S* кто?|-|S* кто?|P0 что делают?|^6|A4 где?"},
+  {t:"Ученики читали, писали и решали задачи.",r:"S кто?|P*0 что делали?|P*0 что делали?|-|P*0 что делали?|O4 что?"},
+  {t:"На лугу растут ромашки и колокольчики.",r:"^1|A2 где?|P3 что делают?|S* что?|-|S* что?"},
+  {t:"Мы купили яблоки, груши, сливы.",r:"S кто?|P0 что сделали?|O*1 что?|O*1 что?|O*1 что?"},
+  {t:"Черепаха ползла медленно, но упорно.",r:"S кто?|P0 что делала?|A*1 как?|-|A*1 как?"},
+  {t:"Осенью листья желтеют и опадают.",r:"A2 когда?|S что?|P*1 что делают?|-|P*1 что делают?"},
+  {t:"В корзине лежали грибы и ягоды.",r:"^1|A2 где?|P3 что делали?|S* что?|-|S* что?"},
+  {t:"Мама купила хлеб, сыр и масло.",r:"S кто?|P0 что сделала?|O*1 что?|O*1 что?|-|O*1 что?"},
+  {t:"Ласковое, тёплое солнце согревает землю.",r:"D*2 какое?|D*2 какое?|S что?|P2 что делает?|O3 что?"},
+  {t:"Грибы растут в лесу и на опушке.",r:"S что?|P0 что делают?|^3|A*1 где?|-|^6|A*1 где?"},
+  {t:"Снежинки кружатся, летят, падают.",r:"S что?|P*0 что делают?|P*0 что делают?|P*0 что делают?"},
+  {t:"Девочка рисовала не карандашом, а красками.",r:"S кто?|P0 что делала?|~3|O*1 чем?|-|O*1 чем?"}
  ]},
  {id:"2.3",cls:2,kind:"pass",short:"Синтаксический разбор",name:"Синтаксический разбор",sub:"члены, части речи, скобки, схема",tools:["S","P","D","O","A"],data:[
   {t:"Наступила осень.",a:"pov",r:"P1 что сделала?|S что?",p:"v s"},
@@ -462,10 +513,23 @@ var STAGES=[
   {t:"В лесу растут ели, сосны и берёзы.",a:"pov",r:"^1|A2 где?|P3 что делают?|S* что?|S* что?|-|S* что?",p:"p s v s s c s"},
   {t:"Вы пойдёте завтра в театр?",a:"vop",r:"S кто?|P0 что сделаете?|A1 когда?|^4|A1 куда?",p:"m v n p s"},
   {t:"Мы весело купались и загорали!",a:"pov",r:"S кто?|A2 как?|P*0 что делали?|-|P*0 что делали?",p:"m n v c v"},
-  {t:"Дети бегали, прыгали, кувыркались.",a:"pov",r:"S кто?|P*0 что делали?|P*0 что делали?|P*0 что делали?",p:"s v v v"}
+  {t:"Дети бегали, прыгали, кувыркались.",a:"pov",r:"S кто?|P*0 что делали?|P*0 что делали?|P*0 что делали?",p:"s v v v"},
+  {t:"Пушистый снег укрыл поля.",a:"pov",r:"D1 какой?|S что?|P1 что сделал?|O2 что?",p:"a s v s"},
+  {t:"Ты видел зимой снегиря?",a:"vop",r:"S кто?|P0 что делал?|A1 когда?|O1 кого?",p:"m v n s"},
+  {t:"Весело звенят ручьи!",a:"pov",r:"A1 как?|P2 что делают?|S что?",p:"n v s"},
+  {t:"Мы читали интересную книгу.",a:"pov",r:"S кто?|P0 что делали?|D3 какую?|O1 что?",p:"m v a s"},
+  {t:"Утром выпал первый снег.",a:"pov",r:"A1 когда?|P3 что сделал?|D3 какой?|S что?",p:"n v a s"},
+  {t:"Ребята дружно убирали двор.",a:"pov",r:"S кто?|A2 как?|P0 что делали?|O2 что?",p:"s n v s"},
+  {t:"Вы были в зоопарке?",a:"vop",r:"S кто?|P0 что делали?|^3|A1 где?",p:"m v p s"},
+  {t:"Скворцы и грачи вернулись домой.",a:"pov",r:"S* кто?|-|S* кто?|P0 что сделали?|A3 куда?",p:"s c s v n"},
+  {t:"Она пела и танцевала!",a:"pov",r:"S кто?|P*0 что делала?|-|P*0 что делала?",p:"m v c v"},
+  {t:"Ты не забыл тетрадь?",a:"vop",r:"S кто?|~2|P0 что сделал?|O2 что?",p:"m t v s"},
+  {t:"На окне стоят красивые цветы.",a:"pov",r:"^1|A2 где?|P4 что делают?|D4 какие?|S что?",p:"p s v a s"},
+  {t:"Белые, пушистые снежинки летят.",a:"pov",r:"D*2 какие?|D*2 какие?|S что?|P2 что делают?",p:"a a s v"}
  ]}
 ];
 var PROPER={"Маша":1};
+var GLUE={"в":1,"во":1,"на":1,"над":1,"под":1,"у":1,"с":1,"со":1,"к":1,"ко":1,"о":1,"об":1,"от":1,"до":1,"из":1,"за":1,"по":1,"для":1,"без":1,"не":1,"ни":1,"и":1,"а":1,"но":1,"или":1};
 
 /* ---------- названия и вопросы ---------- */
 var R={
@@ -516,7 +580,11 @@ var ABR={S:"подл.",P:"сказ.",D:"опр.",O:"доп.",A:"обст."};
 function bracketText(S,full){var A={pov:"повеств.",vop:"вопросит.",pob:"побуд."}[S.a],I=S.intn==="vos"?"воскл.":"невоскл.";
   if(!full)return "("+A+", "+I+")";
   var H=S.M.filter(function(m){return m.hom;}),p=[A,I,"прост.",S.M.some(function(m){return "DOA".indexOf(m.role)>=0;})?"распр.":"нераспр."];
-  if(H.length)p.push("осложн. однор. "+ABR[H[0].role]);return "("+p.join(", ")+")";}
+  p.push(H.length?"осложн. однор. "+ABR[H[0].role]:"неосложн.");return "("+p.join(", ")+")";}
+var HOMI={S:"подлежащими",P:"сказуемыми",D:"определениями",O:"дополнениями",A:"обстоятельствами"};
+function fullText(S){var H=S.M.filter(function(m){return m.hom;}); /* полная характеристика словами */
+  return "Предложение "+[AIM[S.a].toLowerCase(),INT[S.intn].toLowerCase(),"простое",S.M.some(function(m){return "DOA".indexOf(m.role)>=0;})?"распространённое":"нераспространённое",
+    H.length?"осложнённое однородными "+HOMI[H[0].role]:"неосложнённое"].join(", ")+".";}
 var PART="«не» — частица. Она не является членом предложения: к ней нельзя задать вопрос, поэтому её не подчёркиваем.";
 function roleName(r,lvl){return lvl===1&&(r==="D"||r==="O"||r==="A")?SECOND:R[r].n;}
 function sense(q){ /* что обозначает слово — продолжение фразы «Слово …» */
@@ -552,24 +620,39 @@ function ulSVG(role,w,col,sw,h){sw=sw||4.5;h=h||24;w=Math.max(8,Math.round(w));
 
 /* ---------- предложение в тетради ---------- */
 function build(box,S,opt){
-  box.innerHTML="";var refs=[];
+  box.innerHTML="";var refs=[],grp=null;
+  /* предлог, союз и частица «не» не остаются в конце строки — переносятся вместе со следующим словом */
+  function glue(w){return !w.pn&&(w.att!=null||w.role==="~"||GLUE[w.tx.toLowerCase()]);}
   S.W.forEach(function(w,i){var e=document.createElement("span");e.className="w";e.dataset.i=i;
     e.innerHTML='<span class="tx"></span><span class="pn"></span><i class="bp"></i><span class="ps"></span>';e.firstChild.textContent=w.tx;e.childNodes[1].textContent=w.pn;
-    box.appendChild(e);refs.push(e);});
+    var more=glue(w)&&S.W[i+1];
+    if(grp){grp.appendChild(e);if(!more)grp=null;}
+    else if(more){grp=document.createElement("span");grp.className="nb";grp.appendChild(e);box.appendChild(grp);}
+    else box.appendChild(e);
+    refs.push(e);});
   var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","arcs");box.appendChild(svg);
   return {box:box,S:S,refs:refs,arcs:svg,ul:{},perm:[],pos:{},chr:null};
 }
-function fitSent(V,max,min){
-  var box=V.box,H=box.clientHeight,f;
-  function rows(){var t={};V.refs.forEach(function(e){t[e.offsetTop]=1;});return Object.keys(t).length;}
-  function hgt(){var a=V.refs[0],b=V.refs[V.refs.length-1],c=V.chr;
-    if(c&&c.offsetTop>b.offsetTop+4)return c.offsetTop+c.offsetHeight-a.offsetTop;return b.offsetTop+b.offsetHeight-a.offsetTop;}
-  for(f=max;f>min;f-=2){box.style.fontSize=f+"px";if(rows()===1&&hgt()<=H)break;}
-  if(rows()>1){for(f=max;f>min;f-=2){box.style.fontSize=f+"px";if(hgt()<=H)break;}}
-  /* строчка тетради — по нижнему краю букв */
-  var e=V.refs[0];V.f=f;V.base=e.querySelector(".bp").offsetTop;
-  var base=box.offsetTop+e.offsetTop+V.base;
-  var p=box.parentNode;p.style.backgroundPosition="0 "+(Math.round(base+2-63)%64)+"px";
+/* Каждая строка предложения стоит на своей линейке, следующая — на соседней, без пустых строчек.
+   Шаг линеек L = высота строки: над словом — место для части речи, под ним — для подчёркивания. */
+function fitSent(V,max,min,o){o=o||{};
+  var box=V.box,H=box.clientHeight,W=box.clientWidth,f,L,B,pt;
+  var its=[].filter.call(box.children,function(e){return e!==V.arcs&&!e.classList.contains("brk");});
+  function setF(x){f=x;L=Math.round(x*1.2);B=Math.round(x*.93);pt=o.center?0:Math.max(30,Math.round(x*.97));
+    box.style.fontSize=x+"px";box.style.setProperty("--f",x+"px");box.style.setProperty("--L",L+"px");box.style.setProperty("--B",B+"px");box.style.paddingTop=pt+"px";}
+  function ext(){var t=1e9,b=-1e9,wide=false,r={};its.forEach(function(e){t=Math.min(t,e.offsetTop);b=Math.max(b,e.offsetTop+e.offsetHeight);r[e.offsetTop]=1;if(e.offsetLeft+e.offsetWidth>W+1)wide=true;});return {t:t,b:b,wide:wide,rows:Object.keys(r).length};}
+  function fits(one){var x=ext();return !x.wide&&(!one||x.rows===1)&&x.b+(o.center?0:Math.round(f*.1))<=H;}
+  var done=false;
+  if(o.one)for(f=max;f>=min;f-=2){setF(f);if(fits(true)){done=true;break;}} /* «Задай вопрос»: предложение в одну строку, дуги над ним */
+  if(!done){for(f=max;f>min;f-=2){setF(f);if(fits())break;}if(f<=min)setF(min);}
+  if(o.center){var x=ext();box.style.paddingTop=Math.max(0,Math.round((H-(x.b-x.t))/2))+"px";}
+  /* линейки тетради с шагом L — по нижнему краю букв каждой строки */
+  var e=V.refs[0];V.f=f;V.L=L;V.base=e.querySelector(".bp").offsetTop;
+  var p=box.parentNode,pr=p.getBoundingClientRect(),sc=(pr.height/p.offsetHeight)||1;
+  var base=Math.round((e.querySelector(".bp").getBoundingClientRect().top-pr.top)/sc); /* точная базовая линия букв */
+  p.style.backgroundImage="linear-gradient(transparent "+(L-2)+"px,var(--line) "+(L-2)+"px,var(--line) "+L+"px)";
+  p.style.backgroundSize="100% "+L+"px";
+  p.style.backgroundPosition="0 "+((((base+1-L)%L)+L)%L)+"px"; /* линейка 2px — ровно по нижнему краю букв */
 }
 function drawUL(V,mi,role,how){ /* how: "ok" — с анимацией, "st" — сразу, "bad" — красным и стереть */
   var S=V.S,m=S.byI[mi],col=how==="bad"?"#E8364F":"#1D3BA8";
@@ -581,18 +664,32 @@ function drawUL(V,mi,role,how){ /* how: "ok" — с анимацией, "st" —
     if(how==="bad"){setTimeout(function(){u.classList.add("fade");},950);setTimeout(function(){u.remove();},1350);}});
   if(how!=="bad")V.ul[mi]=role;
 }
-function addBracket(t){var c=document.createElement("span");c.className="chr";c.textContent=t;V.box.insertBefore(c,V.arcs);V.chr=c;layout();}
+/* 2.3: место под скобки и схему занято заранее (невидимо) — предложение не прыгает, когда они появляются */
+function reservePass(S){var parts=bracketText(S,true).split(", ");V.chrs=[];
+  parts.forEach(function(t,n){var c=document.createElement("span");c.className="chr rsv"+(n?"":" c0");c.textContent=t+(n<parts.length-1?",":"");V.box.insertBefore(c,V.arcs);V.chrs.push(c);});
+  var b0=document.createElement("i");b0.className="brk";V.box.insertBefore(b0,V.arcs);
+  V.full=fullText(S).split(" ").map(function(t){var c=document.createElement("span");c.className="chr fl rsv";c.textContent=t;V.box.insertBefore(c,V.arcs);return c;});
+  var br=document.createElement("i");br.className="brk";V.box.insertBefore(br,V.arcs);
+  var sc=document.createElement("span");sc.className="chr nsch rsv";sc.innerHTML=schemeInk(schemeItems(S));sc.setAttribute("aria-label","Схема предложения");V.box.insertBefore(sc,V.arcs);V.sch=sc;}
+function showBracket(){(V.chrs||[]).forEach(function(c){c.classList.remove("rsv");});
+  (V.full||[]).forEach(function(c,n){setTimeout(function(){c.classList.remove("rsv");},200+n*70);});}
+function schemeInk(it){return it.map(function(x){
+  if(x.t==="m")return ulSVG(x.r,74,"#1D3BA8",5.5,26).replace('class="ul"','class="mk"');
+  if(x.t==="c")return '<span class="sp"> '+x.s+' </span>';
+  return '<span class="sp">'+x.s+'</span>';}).join("");}
 function redrawUL(V){Object.keys(V.ul).forEach(function(mi){drawUL(V,+mi,V.ul[mi],"st");});}
 function mBox(V,m){var l=1e9,r=-1e9,t=1e9;m.words.forEach(function(j){var e=V.refs[j],tx=e.firstChild,x=e.offsetLeft+tx.offsetLeft;
   l=Math.min(l,x);r=Math.max(r,x+tx.offsetWidth);t=Math.min(t,e.offsetTop+parseFloat(getComputedStyle(e).paddingTop));});return {l:l,r:r,c:(l+r)/2,t:t};}
 function arcSVG(V,a,b,label,col){ /* a — главное слово (или null), b — зависимое */
-  var f=parseFloat(V.box.style.fontSize)||80,B=mBox(V,b),s="",fs=Math.round(f*.56);
+  var f=parseFloat(V.box.style.fontSize)||80,B=mBox(V,b),s="";
+  var r0=V.refs[0],top0=r0.offsetTop+parseFloat(getComputedStyle(r0).paddingTop),cmp=B.t>top0+5&&(V.L||f*2.45)<f*2;
+  var fs=Math.round(f*(cmp?.32:.56)),ly=cmp?.02:.12;
   var y=B.t-f*.02;
-  if(!a){s+='<text x="'+B.c+'" y="'+(y-f*.12)+'" text-anchor="middle" font-size="'+fs+'" fill="'+col+'">'+label+'</text>';return s;}
+  if(!a||cmp){s+='<text x="'+B.c+'" y="'+(y-f*ly)+'" text-anchor="middle" font-size="'+fs+'" fill="'+col+'">'+label+'</text>';return s;}
   var A=mBox(V,a),y1=A.t-f*.02,x1=A.c,x2=B.c;
   if(Math.abs(A.t-B.t)>5){ /* слова в разных строчках */
-    s+='<text x="'+B.c+'" y="'+(y-f*.12)+'" text-anchor="middle" font-size="'+fs+'" fill="'+col+'">'+label+'</text>';return s;}
-  var h=Math.min(f*.6,f*.3+Math.abs(x2-x1)*.06),py=y-h;
+    s+='<text x="'+B.c+'" y="'+(y-f*ly)+'" text-anchor="middle" font-size="'+fs+'" fill="'+col+'">'+label+'</text>';return s;}
+  var h=cmp?Math.min(f*.3,f*.16+Math.abs(x2-x1)*.03):Math.min(f*.6,f*.3+Math.abs(x2-x1)*.06),py=y-h;
   s+='<path d="M'+x1+' '+(y1-2)+' C'+x1+' '+py+' '+x2+' '+py+' '+x2+' '+(y-4)+'" fill="none" stroke="'+col+'" stroke-width="4" stroke-linecap="round"/>';
   s+='<path d="M'+(x2-9)+' '+(y-16)+' L'+x2+' '+(y-3)+' L'+(x2+9)+' '+(y-16)+'" fill="none" stroke="'+col+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   s+='<text x="'+((x1+x2)/2)+'" y="'+(py-f*.02)+'" text-anchor="middle" font-size="'+fs+'" fill="'+col+'">'+label+'</text>';
@@ -616,7 +713,7 @@ function drawMenu(){
       b.addEventListener("click",function(){startStage(s);});L.appendChild(b);});});
   if(!BV){BV=build($("bsent"),BANNER);var lg=$("legend");
     ["S","P","D","O","A"].forEach(function(r){var d=document.createElement("div");d.innerHTML=ulSVG(r,96,"#1D3BA8",4.5,22)+cap(R[r].n);lg.appendChild(d);});}
-  setTimeout(function(){fitSent(BV,72,40);BV.ul={};BANNER.M.forEach(function(m){drawUL(BV,m.i,m.role,"st");});},0);
+  setTimeout(function(){fitSent(BV,72,40,{center:true});BV.ul={};BANNER.M.forEach(function(m){drawUL(BV,m.i,m.role,"st");});},0);
 }
 function starsOf(b,of){return b>=of-Math.max(1,Math.round(of*.1))?3:b>=Math.ceil(of*.6)?2:1;}
 
@@ -640,37 +737,38 @@ function loadTask(){
   var o=stage.data[order[k]],S=parse(o);
   st={S:S,o:o,errs:[],phase:"",done:false,sel:{},si:0,wrong:0};
   tool=null;ptool=null;helper=false;$("askQ").classList.remove("on");
-  $("work").classList.toggle("sb",false);
   $("next").hidden=true;$("next").classList.remove("chk");$("next").textContent="Дальше →";
   $("sent").classList.toggle("act",stage.kind!=="char");
   V=build($("sent"),S);
   V.refs.forEach(function(e,j){e.addEventListener("click",function(){onWord(j);});});
+  if(stage.kind==="pass")reservePass(S);
   $("askQ").hidden=!(stage.kind==="basis"||stage.kind==="full"||stage.kind==="hom"||stage.kind==="pass");
   fb("","n");
   var kind=stage.kind;
   $("cmode").hidden=kind!=="char";
   if(kind==="char"){st.phase="char";st.lock={};st.lastBad={};setTask("Какое это предложение? Запиши в скобках.");drawChar();}
-  else if(kind==="basis"){st.phase="u";setTask("Подчеркни подлежащее и сказуемое.");drawTools();fb("Выбери линию внизу и нажми на слово.","n");}
-  else if(kind==="full"){st.phase="u";setTask("Подчеркни все члены предложения.");drawTools();fb("Выбери линию внизу и нажми на слово.","n");}
+  else if(kind==="basis"){st.phase="u";setTask("Подчеркни подлежащее и сказуемое.");drawTools();fb("Выбери линию справа и нажми на слово.","n");}
+  else if(kind==="full"){st.phase="u";setTask("Подчеркни все члены предложения.");drawTools();fb("Выбери линию справа и нажми на слово.","n");}
   else if(kind==="hom"){st.phase="u";var r0=S.M.filter(function(m){return m.hom;})[0].role;st.hr=r0;
-    setTask("Найди и подчеркни однородные члены.");drawTools();fb("Выбери линию внизу и нажми на слово.","n");}
+    setTask("Найди и подчеркни однородные члены.");drawTools();fb("Выбери линию справа и нажми на слово.","n");}
   else if(kind==="ask"){st.steps=S.M.filter(function(m){return m.head>=0&&(S.byI[m.head].role==="S"||S.byI[m.head].role==="P")&&m.role!=="P";})
       .map(function(m){return {dep:m,head:S.byI[m.head]};});
     S.M.forEach(function(m){if(m.role==="S"||m.role==="P")V.ul[m.i]=m.role;});
     st.phase="find";askTask();}
-  else if(kind==="pass"){st.phase="u";setTask("Синтаксический разбор. Подчеркни все члены предложения.");drawTools();fb("Выбери линию внизу и нажми на слово.","n");}
+  else if(kind==="pass"){st.phase="u";setTask("Синтаксический разбор. Подчеркни все члены предложения.");drawTools();fb("Выбери линию справа и нажми на слово.","n");}
   drawProg();
   setTimeout(layout,0);
 }
-function layout(){if(!V)return;fitSent(V,96,48);redrawUL(V);drawArcs(V,st&&st.temp);}
+function layout(){if(!V)return;fitSent(V,76,44,{one:!!(stage&&stage.kind==="ask")});redrawUL(V);drawArcs(V,st&&st.temp);}
 function setTask(h){$("task").innerHTML=h;}
-function fb(t,c){var e=$("fb");e.innerHTML=t;e.className=c||"";}
+function fb(t,c){var e=$("fb");e.innerHTML=t;e.className=c||"";fbFit();}
+function fbFit(){var e=$("fb");e.style.fontSize="";for(var s=22;s>15&&e.scrollHeight>e.clientHeight+1;s--)e.style.fontSize=s+"px";}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 
 /* ---------- инструменты ---------- */
 function drawTools(){var c=$("ctl");c.innerHTML="";
   stage.tools.forEach(function(r,n){var b=document.createElement("button");b.className="tool";b.dataset.r=r;
-    b.innerHTML='<span>'+cap(R[r].n)+'<i>'+(n+1)+'</i></span>'+ulSVG(r,150,"#1D3BA8",5,24);
+    b.innerHTML='<span>'+cap(R[r].n)+'<i>'+(n+1)+'</i></span>'+ulSVG(r,128,"#1D3BA8",5,24);
     b.addEventListener("click",function(){pickTool(r);});c.appendChild(b);});}
 function pickTool(r){if(st.phase!=="u")return;tool=r;helperOff();
   [].forEach.call(document.querySelectorAll(".tool"),function(b){b.classList.toggle("on",b.dataset.r===r);});
@@ -685,7 +783,7 @@ function onWord(j){
   if(stage.kind==="ask"){askClick(j);return;}
   if(st.phase==="pos"){posClick(j);return;}
   if(st.phase!=="u"){if(stage.kind==="pass")fb("Чтобы увидеть вопрос к слову, нажми «❓ Задать вопрос».","n");return;}
-  if(!tool){fb("Сначала выбери внизу, что ты подчёркиваешь: подлежащее, сказуемое…","n");
+  if(!tool){fb("Сначала выбери справа, что ты подчёркиваешь: подлежащее, сказуемое…","n");
     [].forEach.call(document.querySelectorAll(".tool"),function(b){b.classList.remove("blink");void b.offsetWidth;b.classList.add("blink");});return;}
   underline(j);
 }
@@ -760,7 +858,7 @@ function askTask(){var s=st.steps[st.si],S=st.S;clearHL();
   setTask("Найди слово, которое поясняет "+(s.head.role==="S"?"подлежащее":"сказуемое")+" <q>"+esc(mText(S,s.head))+"</q>.");
   $("ctl").innerHTML="";st.phase="find";}
 function askClick(j){var S=st.S,s=st.steps[st.si],m=memberOf(S,j);if(st.done)return;
-  if(st.phase==="ask"){fb("Выбери вопрос внизу.","n");return;}
+  if(st.phase==="ask"){fb("Выбери вопрос справа.","n");return;}
   if(!m||m==="conj")return;
   var ht=qq(mText(S,s.head));
   if(m===s.dep){V.refs.forEach(function(e){e.classList.remove("sel");});m.words.forEach(function(i){V.refs[i].classList.add("sel");});
@@ -790,14 +888,14 @@ function pickQ(s,x,b){if(st.phase!=="ask"||b.disabled)return;var S=st.S,ht=mText
 
 /* ---------- 2.3: части речи над словами ---------- */
 function drawPos(){var c=$("ctl");c.innerHTML="";ptool=null;st.phase="pos";
-  setTask("Подпиши над каждым словом часть речи.");fb("Выбери часть речи внизу и нажми на слово.","n");
+  setTask("Подпиши над каждым словом часть речи.");fb("Выбери часть речи справа и нажми на слово.","n");
   POSK.forEach(function(x,n){var b=document.createElement("button");b.className="tool pt";b.dataset.p=x;
     b.innerHTML='<b>'+POS[x][0]+'</b><small>'+POS[x][1]+'</small>';b.addEventListener("click",function(){pickPos(x);});c.appendChild(b);});}
 function pickPos(x){if(st.phase!=="pos")return;ptool=x;helperOff();
   [].forEach.call(document.querySelectorAll(".tool.pt"),function(b){b.classList.toggle("on",b.dataset.p===x);});
   fb("Выбрано: "+POS[x][1]+". Нажми на слово.","n");}
 function posClick(j){var S=st.S,w=low(S,j),c=S.pos[j];
-  if(!ptool){fb("Сначала выбери внизу часть речи.","n");[].forEach.call(document.querySelectorAll(".tool.pt"),function(b){b.classList.remove("blink");void b.offsetWidth;b.classList.add("blink");});return;}
+  if(!ptool){fb("Сначала выбери справа часть речи.","n");[].forEach.call(document.querySelectorAll(".tool.pt"),function(b){b.classList.remove("blink");void b.offsetWidth;b.classList.add("blink");});return;}
   if(V.pos[j]){fb("Над этим словом уже написано: "+POS[V.pos[j]][1]+".","n");return;}
   if(ptool!==c){err(j,qq(w)+" — это "+POS[c][1]+", а не "+POS[ptool][1]+": "+POS[c][2]+".",qq(w)+": выбрано «"+POS[ptool][0]+"», а это "+POS[c][1]);return;}
   V.pos[j]=c;var e=V.refs[j].querySelector(".ps");e.textContent=POS[c][0];e.classList.remove("new");void e.offsetWidth;e.classList.add("new");good();
@@ -819,10 +917,10 @@ var AIMA={pov:"повеств.",vop:"вопросит.",pob:"побуд."},INTA=
 var charMode="btn";try{charMode=localStorage.getItem("sint_cmode")==="pen"?"pen":"btn";}catch(e){}
 function abbr(g,v){return g==="a"?AIMA[v]:INTA[v];}
 function slotEl(g){return V.chr.querySelector('.bslot[data-g="'+g+'"]');}
-function setSlot(g,v){st.sel[g]=v||null;var e=slotEl(g);e.textContent=v?abbr(g,v):"";e.classList.toggle("fill",!!v);e.classList.remove("bad");
+function setSlot(g,v){st.sel[g]=v||null;var e=slotEl(g);e.textContent=v?abbr(g,v):"\u200b";e.classList.toggle("fill",!!v);e.classList.remove("bad");
   if(v){e.classList.remove("new");void e.offsetWidth;}}
 function drawChar(){var c=document.createElement("span");c.className="chr cb";
-  c.innerHTML='(<span class="bslot" data-g="a" title="Цель высказывания"></span>, <span class="bslot" data-g="i" title="Интонация"></span>)';
+  c.innerHTML='(<span class="bslot" data-g="a" title="Цель высказывания">&#8203;</span>, <span class="bslot" data-g="i" title="Интонация">&#8203;</span>)'; /* пустое окошко держит строку на линейке */
   V.box.insertBefore(c,V.arcs);V.chr=c;
   [].forEach.call(c.querySelectorAll(".bslot"),function(e){e.addEventListener("click",function(){var g=e.dataset.g;
     if(st.done||st.lock[g]||!st.sel[g])return;setSlot(g,null);drawCharCtl();fb("Окошко стёрто — заполни его снова.","n");});});
@@ -831,8 +929,8 @@ function drawChar(){var c=document.createElement("span");c.className="chr cb";
   fb(charMode==="pen"?"Перетащи ручкой сокращения в окошки в скобках.":"Нажимай на ответы — сокращения запишутся в скобки.","n");}
 function drawCharCtl(){var c=$("ctl"),pen=charMode==="pen";
   [].forEach.call(document.querySelectorAll("#cmode button"),function(b){b.classList.toggle("on",b.dataset.m===charMode);});
-  if(!pen){c.innerHTML='<div class="ctlcol">'+groupHTML("a","Цель высказывания:",AIM)+groupHTML("i","Интонация:",INT)+'</div>';bindGroups();}
-  else{var h='<div class="ctlcol">';[["a","Цель высказывания:",AIMA],["i","Интонация:",INTA]].forEach(function(x,gi){
+  if(!pen){c.innerHTML='<div class="ctlcol">'+groupHTML("a","По цели высказывания:",AIM)+groupHTML("i","По интонации:",INT)+'</div>';bindGroups();}
+  else{var h='<div class="ctlcol">';[["a","По цели высказывания:",AIMA],["i","По интонации:",INTA]].forEach(function(x,gi){
       h+='<div class="grp" data-g="'+x[0]+'"><b>'+x[1]+'</b><div class="seg">';
       Object.keys(x[2]).forEach(function(v,n){h+='<button class="pchip c'+(gi*3+n+1)+'" data-g="'+x[0]+'" data-v="'+v+'" aria-label="'+(x[0]==="a"?AIM[v]:INT[v])+'">'+x[2][v]+'</button>';});
       h+='</div></div>';});
@@ -872,11 +970,11 @@ function charPick(g,v){if(!st||st.done||st.lock[g])return;var S=st.S,ans=g==="a"
     else fb("Верно! "+(g==="a"?aimExpl(S.a,S.end)+" Теперь второе окошко — интонация.":intExpl(S.intn)+" Теперь первое окошко — цель высказывания."),"");
     return;}
   st.lastBad[g]=v;st.sel[g]=null;bad();e.classList.remove("bad");void e.offsetWidth;e.classList.add("bad");
-  setTimeout(function(){if(st&&!st.lock[g]&&!st.sel[g]){e.textContent="";e.classList.remove("fill","bad");}},900);
+  setTimeout(function(){if(st&&st.lock&&!st.lock[g]&&!st.sel[g]){e.textContent="\u200b";e.classList.remove("fill","bad");}},900);
   st.errs.push((g==="a"?"цель":"интонация")+": записано «"+abbr(g,v)+"», нужно «"+abbr(g,ans)+"»");
   drawCharCtl();
   fb(g==="a"?aimHint(v,S.a,S.end):(S.intn==="vos"?"Посмотри на знак в конце: «!» — предложение произносят с сильным чувством.":"В конце нет знака «!» — предложение произносят спокойно, без сильного чувства."),"bad");}
-function showCheck(){var n=$("next");n.hidden=false;n.classList.add("chk");n.textContent="Проверить ✓";}
+function showCheck(){var n=$("next");n.hidden=false;n.classList.add("chk");n.textContent="Проверить ✓";fbFit();}
 function aimHint(ch,a,end){
   if(a==="pov")return ch==="vop"?"В этом предложении ни о чём не спрашивают — вопроса нет. Подумай ещё.":"Здесь никого не просят и ничего не приказывают."+(end==="!"?" Знак «!» показывает интонацию, а не цель высказывания.":"");
   if(a==="vop")return "Прочитай ещё раз: в предложении есть вопрос? Посмотри на знак в конце.";
@@ -978,14 +1076,15 @@ function drawSchemes(){var S=st.S,it=schemeItems(S),G=mutations(S,it),pick=[],se
   setTimeout(function(){[].forEach.call(box.querySelectorAll(".sch"),function(s){var w=s.scrollWidth,W=s.parentNode.clientWidth-26;if(w>W)s.style.transform="scale("+(W/w)+")";});},0);}
 function pickScheme(cd,b){if(st.phase!=="scheme"||b.disabled)return;
   if(!cd.ok){b.classList.add("bad");b.disabled=true;bad();st.errs.push("схема: "+cd.why.replace(/^В этой схеме /,"").replace(/\.$/,""));fb(cd.why,"bad");return;}
-  b.classList.add("ok");[].forEach.call(document.querySelectorAll(".scard"),function(x){x.disabled=true;});
-  fb("Верно! Схема составлена — синтаксический разбор выполнен.","");taskDone();}
-function drawPass(){st.phase="pass";st.sel={};$("work").classList.add("sb");setTask("Дай характеристику предложения.");
-  $("ctl").innerHTML='<div class="ctlcol">'+groupHTML("a","Цель высказывания:",AIM)+groupHTML("i","Интонация:",INT)+
-    groupHTML("o","Грамматических основ:",{pr:"Одна — простое",sl:"Две — сложное"})+
-    groupHTML("s","Второстепенные члены:",{ra:"Есть — распространённое",ne:"Нет — нераспространённое"})+groupHTML("h","Однородные члены:",{da:"Есть — осложнено",net:"Нет — не осложнено"})+'</div>';
+  b.classList.add("ok");[].forEach.call(document.querySelectorAll(".scard"),function(x){x.disabled=true;});if(V.sch)V.sch.classList.remove("rsv");
+  fb("Верно! Схема записана в тетрадь — синтаксический разбор выполнен.","");taskDone();}
+function drawPass(){st.phase="pass";st.sel={};setTask("Дай полную характеристику предложения.");
+  $("ctl").innerHTML='<div class="ctlcol pass">'+groupHTML("a","1. По цели высказывания:",AIM)+groupHTML("i","2. По интонации:",INT)+
+    groupHTML("o","3. По количеству грамматических основ:",{pr:"Простое",sl:"Сложное"})+
+    groupHTML("s","4. По наличию второстепенных членов:",{ra:"Распространённое",ne:"Нераспространённое"})+
+    groupHTML("h","5. Осложнено ли однородными членами:",{da:"Осложнённое",net:"Неосложнённое"})+'</div>';
   st.lock={};st.onPick=function(g,v){passPick(g,v);};
-  bindGroups();fb("Выбирай ответ в каждой строчке — он сразу проверится.","n");setTimeout(layout,0);}
+  bindGroups();fb("Выбирай ответ в каждой строчке — верный сразу запишется в скобки в тетради.","n");setTimeout(layout,0);}
 function passAns(S){return {a:S.a,i:S.intn,o:"pr",s:S.M.some(function(m){return "DOA".indexOf(m.role)>=0;})?"ra":"ne",h:S.M.some(function(m){return m.hom;})?"da":"net"};}
 function passPick(g,v){if(!st||st.done||st.lock[g])return;var S=st.S,A=passAns(S),H=S.M.filter(function(m){return m.hom;}),homMain=H.length&&(H[0].role==="S"||H[0].role==="P");
   var hints={
@@ -994,17 +1093,18 @@ function passPick(g,v){if(!st||st.done||st.lock[g])return;var S=st.S,A=passAns(S
     o:function(){return "Посчитай грамматические основы: сколько раз встречается пара «подлежащее — сказуемое»?"+(homMain?" Однородные "+R[H[0].role].pl+" — это одна основа.":"");},
     s:function(){return A.s==="ra"?"Есть ли в предложении слова, кроме подлежащего и сказуемого? Это второстепенные члены.":"Посмотри на подчёркивание: есть ли второстепенные члены — определение, дополнение, обстоятельство?"+(homMain?" Однородные "+R[H[0].role].pl+" — тоже главные члены.":"");},
     h:function(){return A.h==="da"?"Найди слова, которые отвечают на один и тот же вопрос и относятся к одному слову.":"Есть ли слова, которые отвечают на один и тот же вопрос и относятся к одному слову? Посмотри внимательно.";}
-  },lab={a:"цель",i:"интонация",o:"грамматические основы",s:"второстепенные члены",h:"однородные члены"},
-    val={a:AIM[A.a].toLowerCase(),i:INT[A.i].toLowerCase(),o:"одна — простое",s:A.s==="ra"?"распространённое":"нераспространённое",h:A.h==="da"?"осложнено однородными":"нет однородных"};
+  },lab={a:"по цели высказывания",i:"по интонации",o:"по количеству грамматических основ",s:"по наличию второстепенных членов",h:"однородные члены"},
+    val={a:AIM[A.a].toLowerCase(),i:INT[A.i].toLowerCase(),o:"простое (одна грамматическая основа)",s:A.s==="ra"?"распространённое":"нераспространённое",h:A.h==="da"?"осложнённое однородными "+HOMI[H[0].role]:"неосложнённое"};
   var grp=document.querySelector('#ctl .grp[data-g="'+g+'"]'),b=grp.querySelector('.opt[data-v="'+v+'"]');
   if(v!==A[g]){b.classList.remove("on");b.classList.add("bad");st.sel[g]=null;bad();st.errs.push(lab[g]+": выбрано неверно, нужно — "+val[g]);fb(hints[g](v),"bad");return;}
   st.lock[g]=1;b.classList.add("ok");[].forEach.call(grp.querySelectorAll(".opt"),function(x){x.disabled=true;});good();
+  var sg=V.chrs&&V.chrs[["a","i","o","s","h"].indexOf(g)];if(sg)sg.classList.remove("rsv"); /* признак сразу пишется в скобки */
   var left=["a","i","o","s","h"].filter(function(k){return !st.lock[k];});
-  if(left.length){fb("Верно: "+val[g]+".","");return;}
-  fb("Верно! Записываем характеристику в скобках после предложения.","");
-  $("work").classList.remove("sb");addBracket(bracketText(S,true));
+  if(left.length){fb("Верно: "+val[g]+". Записано в скобки.","");return;}
+  fb("Верно! Полная характеристика записана в тетрадь: в скобках коротко, ниже — словами.","");
+  showBracket();
   setTimeout(function(){if(!st||st.S!==S)return;st.phase="scheme";setTask("Составь схему предложения: выбери верную.");drawSchemes();
-    fb("Схема повторяет подчёркивание слово за словом. Предлог и частицу отдельно не обозначаем.","n");},1100);}
+    fb("Схема повторяет подчёркивание слово за словом. Предлог и частицу отдельно не обозначаем.","n");},1900);}
 function checkChar(){var S=st.S,ans={a:S.a,i:S.intn},wrong=[],msgs=[],log=[];
   var miss=["a","i"].filter(function(g){return !st.sel[g];});
   if(miss.length){fb("Заполни оба окошка в скобках: сначала цель высказывания, потом интонацию.","n");
@@ -1012,7 +1112,7 @@ function checkChar(){var S=st.S,ans={a:S.a,i:S.intn},wrong=[],msgs=[],log=[];
   ["a","i"].forEach(function(g){var e=slotEl(g),ch=st.sel[g];
     if(ch===ans[g]){st.lock[g]=ch;e.classList.add("ok");return;}
     wrong.push(g);st.lastBad[g]=ch;st.sel[g]=null;e.classList.remove("bad");void e.offsetWidth;e.classList.add("bad");
-    setTimeout(function(){if(st&&!st.lock[g]&&!st.sel[g]){e.textContent="";e.classList.remove("fill","bad");}},900);
+    setTimeout(function(){if(st&&st.lock&&!st.lock[g]&&!st.sel[g]){e.textContent="\u200b";e.classList.remove("fill","bad");}},900);
     msgs.push(g==="a"?aimHint(ch,S.a,S.end):(S.intn==="vos"?"Посмотри на знак в конце: «!» — предложение произносят с сильным чувством.":"В конце нет знака «!» — предложение произносят спокойно, без сильного чувства."));
     log.push((g==="a"?"цель":"интонация")+": записано «"+abbr(g,ch)+"», нужно «"+abbr(g,ans[g])+"»");});
   drawCharCtl();
@@ -1026,7 +1126,7 @@ function taskDone(){if(st.done)return;st.done=true;tool=null;helperOff();
   [].forEach.call(document.querySelectorAll(".tool"),function(b){b.classList.remove("on");});
   var ok=!st.errs.length;if(ok)firstTry++;res.push({t:st.S.t,errs:st.errs.slice()});
   win();toast(ok?"Верно с первого раза!":"Верно!");drawProg();
-  var n=$("next");n.hidden=false;n.classList.remove("chk");n.textContent=k+1<order.length?"Дальше →":"Итоги →";n.focus({preventScroll:true});}
+  var n=$("next");n.hidden=false;n.classList.remove("chk");n.textContent=k+1<order.length?"Дальше →":"Итоги →";fbFit();n.focus({preventScroll:true});}
 function onNext(){
   if(!st)return;
   if(!st.done){if(stage.kind==="char")checkChar();else if(st.phase==="links")checkLinks();else if(st.phase==="pass")checkPass();return;}
@@ -1057,11 +1157,12 @@ var FPOS=[["s","сущ.","существительное"],["a","прил.","п�
 var FCH=[[["a","pov","повеств.","повествовательное",1],["a","vop","вопросит.","вопросительное",1],["a","pob","побуд.","побудительное",1],
           ["i","vos","воскл.","восклицательное",2],["i","nev","невоскл.","невосклицательное",2],["o","pr","прост.","простое",3],["o","sl","сложн.","сложное",3]],
          [["s","ra","распр.","распространённое",4],["s","ne","нераспр.","нераспространённое",4],["h","S","однор. подл.","однородные подлежащие",5],
-          ["h","P","однор. сказ.","однородные сказуемые",5],["h","D","однор. опр.","однородные определения",5],["h","O","однор. доп.","однородные дополнения",5],["h","A","однор. обст.","однородные обстоятельства",5]]];
-var CHT={a:{pov:"повеств.",vop:"вопросит.",pob:"побуд."},i:{vos:"воскл.",nev:"невоскл."},o:{pr:"прост.",sl:"сложн."},s:{ra:"распр.",ne:"нераспр."}};
+          ["h","P","однор. сказ.","однородные сказуемые",5],["h","D","однор. опр.","однородные определения",5],["h","O","однор. доп.","однородные дополнения",5],["h","A","однор. обст.","однородные обстоятельства",5],["c","ne","неосложн.","неосложнённое",5]]];
+var CHT={a:{pov:"повеств.",vop:"вопросит.",pob:"побуд."},i:{vos:"воскл.",nev:"невоскл."},o:{pr:"прост.",sl:"сложн."},s:{ra:"распр.",ne:"нераспр."},c:{ne:"неосложн."}};
 function chrText(v){var p=[];["a","i","o","s"].forEach(function(k){if(v[k])p.push(CHT[k][v[k]]);});
   var h=["S","P","D","O","A"].filter(function(r){return v.h&&v.h[r];}).map(function(r){return ABR[r];});
   if(h.length)p.push("осложн. однор. "+(h.length===1?h[0]:h.slice(0,-1).join(", ")+" и "+h[h.length-1]));
+  else if(v.c)p.push(CHT.c[v.c]);
   return "("+p.join(", ")+")";}
 var mctx=null;function tw(t,fs){try{mctx=mctx||document.createElement("canvas").getContext("2d");mctx.font=fs+'px "Propisi"';return mctx.measureText(t).width;}catch(e){return t.length*fs*.36;}}
 function openFree(){$("menu").classList.remove("on");$("work").classList.remove("on");$("fin").classList.remove("on");$("free").classList.add("on");
@@ -1069,10 +1170,10 @@ function openFree(){$("menu").classList.remove("on");$("work").classList.remove(
   setTab(F.tab);renderInk();}
 $("freeBtn").addEventListener("click",openFree);
 [].forEach.call(document.querySelectorAll("#ftabs button"),function(b){b.addEventListener("click",function(){setTab(b.dataset.tab);});});
-document.querySelector('#fpanel .ftop .ftool[data-t="eraser"]').addEventListener("click",function(){setFTool(F.tool==="eraser"?(F.tab==="chr"?"chr":F.tab==="pos"?null:"pen"):"eraser");});
+document.querySelector('#fpanel .fbot .ftool[data-t="eraser"]').addEventListener("click",function(){setFTool(F.tool==="eraser"?(F.tab==="chr"?"chr":F.tab==="pos"?null:"pen"):"eraser");});
 function setTab(t){F.tab=t;[].forEach.call(document.querySelectorAll("#ftabs button"),function(b){b.classList.toggle("on",b.dataset.tab===t);});
   var c=$("fbody"),h="";
-  if(t==="write"){h='<div class="frow"><button class="ftool" data-t="pen" style="height:68px;font-size:22px">✏️ Ручка</button>';
+  if(t==="write"){h='<div class="frow"><button class="ftool" data-t="pen" style="width:calc(50% - 4px);height:62px;font-size:19px;justify-content:center">✏️ Ручка</button>';
     ["S","P","D","O","A"].forEach(function(r){h+='<button class="ftool ln" data-t="'+r+'">'+ulSVG(r,120,"#1D3BA8",4.5,20)+'<span>'+cap(R[r].n)+'</span></button>';});
     c.innerHTML=h+'</div>';}
   else if(t==="pos"){h='<div class="frow">';FPOS.forEach(function(x,n){h+='<button class="ftool fst k6" data-t="st:'+x[1]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>';});c.innerHTML=h+'</div>';}
@@ -1097,7 +1198,8 @@ function bb(o){var xs=o.pts.map(function(p){return p[0];}),ys=o.pts.map(function
 function chrPick(k,v){var o=F.chr;
   if(!o||F.objs.indexOf(o)<0){o={type:"chr",x:0,y:0,v:{},auto:true};F.objs.push(o);F.hist.push({op:"add",o:o});F.chr=o;}
   else F.hist.push({op:"chr",o:o,snap:{x:o.x,y:o.y,v:JSON.parse(JSON.stringify(o.v))}});
-  if(k==="h"){o.v.h=o.v.h||{};if(o.v.h[v])delete o.v.h[v];else o.v.h[v]=1;}
+  if(k==="h"){delete o.v.c;o.v.h=o.v.h||{};if(o.v.h[v])delete o.v.h[v];else o.v.h[v]=1;}
+  else if(k==="c"){delete o.v.h;if(o.v.c===v)delete o.v.c;else o.v.c=v;}
   else{if(o.v[k]===v)delete o.v[k];else o.v[k]=v;}
   if(o.auto){var ex=F.objs.filter(function(q){return q!==o;}),keep=F.objs;F.objs=ex;var pp=autoPos(tw(chrText(o.v),CHF));F.objs=keep;o.x=pp.x;o.y=pp.y;}
   tone([620]);renderInk();syncChr();
@@ -1142,9 +1244,9 @@ ink.addEventListener("pointerdown",function(e){if(F.act)return;e.preventDefault(
     if(hit){F.chr=hit;F.act.drag=hit;F.act.dx=p.x-hit.x;F.act.dy=p.y-hit.y;F.act.snap={x:hit.x,y:hit.y,v:JSON.parse(JSON.stringify(hit.v))};syncChr();renderInk();}
     else if(F.chr&&F.objs.indexOf(F.chr)>=0){F.hist.push({op:"chr",o:F.chr,snap:{x:F.chr.x,y:F.chr.y,v:JSON.parse(JSON.stringify(F.chr.v))}});F.chr.x=Math.round(p.x);F.chr.y=Math.round(p.y);F.chr.auto=false;renderInk();F.act=null;
       $("fmsg").textContent="Скобки перенесены сюда.";}
-    else{$("fmsg").textContent="Нажми кнопку характеристики внизу — скобки появятся после предложения.";F.act=null;}
+    else{$("fmsg").textContent="Нажми кнопку характеристики справа — скобки появятся после предложения.";F.act=null;}
     return;}
-  if(!t){$("fmsg").textContent="Сначала выбери внизу часть речи.";F.act=null;return;}
+  if(!t){$("fmsg").textContent="Сначала выбери справа часть речи.";F.act=null;return;}
   if(t==="pen")F.act.o={type:"ink",pts:[[Math.round(p.x),Math.round(p.y)]]};
   else if(t.indexOf("st:")===0)F.act.o={type:"stamp",s:t.slice(3),x:Math.round(p.x),y:Math.round(p.y)};
   else F.act.o={type:"line",r:t,x1:Math.round(p.x),x2:Math.round(p.x),y:Math.round(p.y)};
@@ -1192,14 +1294,14 @@ $("tip").addEventListener("click",function(){if(!st)return;var S=st.S,t="";
   else if(st.phase==="links")t="Посмотри, что стоит между однородными членами: только запятая — это интонация перечисления; слово и, а, но — союз.";
   else if(st.phase==="pos")t="Задай вопрос к слову. Кто? что? — существительное; какой? — прилагательное; что делает? что сделал? — глагол; как? когда? где? — наречие; я, ты, мы, вы — местоимения. Служебные слова: в, на — предлоги; и, а, но — союзы; не — частица.";
   else if(st.phase==="scheme")t="Посмотри на подчёркивание в тетради: схема повторяет линии слово за словом. Союзы пишем словами, запятые ставим, предлог и частицу отдельно не обозначаем.";
-  else if(st.phase==="pass")t="Простое — одна грамматическая основа. Распространённое — есть второстепенные члены. Осложнено — есть однородные члены. Цель и интонацию подскажут смысл и знак в конце.";
+  else if(st.phase==="pass")t="1. Сообщают — повествовательное, спрашивают — вопросительное, просят или приказывают — побудительное. 2. С сильным чувством, «!» — восклицательное. 3. Одна основа — простое. 4. Есть второстепенные члены — распространённое. 5. Есть однородные члены — осложнённое.";
   fb("💡 "+t,"n");});
 
 /* ---------- памятка ---------- */
 (function(){var h="";
   ["S","P","D","O","A"].forEach(function(r){h+='<div><div class="mh">'+ulSVG(r,80,"#1D3BA8",4.5,22)+cap(R[r].n)+'</div>'+cap(R[r].d)+'. Вопросы: <b>'+R[r].q+'</b> Подчёркиваем '+R[r].line+'.</div>';});
   h+='<div><div class="mh">Как найти член предложения</div>Задай вопрос <b>от главного слова к зависимому</b>: белка (какая?) рыжая. <span class="r">Предлог</span> подчёркиваем вместе со словом: <b>на ветке</b>. <span class="r">Союзы</span> и, а, но и <span class="r">частицу не</span> не подчёркиваем — это не члены предложения: ты <b>не</b> <u>читал</u>.</div>';
-  h+='<div><div class="mh">Характеристика в скобках</div>Цель: <b>повеств., вопросит., побуд.</b> Интонация: <b>воскл., невоскл.</b> Одна основа — <b>прост.</b> Есть второстепенные — <b>распр.</b>, нет — <b>нераспр.</b> Есть однородные — <b>осложн. однор. сказ.</b> (подл., опр.…). Знак «!» не меняет цель.</div>';
+  h+='<div><div class="mh">Характеристика в скобках</div>1. По цели: <b>повеств., вопросит., побуд.</b><br>2. По интонации: <b>воскл., невоскл.</b><br>3. По количеству основ: <b>прост.</b> (одна), <b>сложн.</b> (две)<br>4. По второстепенным: <b>распр., нераспр.</b><br>5. Однородные: <b>осложн. однор. сказ.</b> (подл., опр.…) или <b>неосложн.</b><br>Знак «!» не меняет цель.</div>';
   h+='<div><div class="mh">Однородные члены</div>Отвечают на <b>один вопрос</b> и относятся к <b>одному слову</b>. Связаны интонацией перечисления или союзами <b>и, а, но</b>. Перед а, но ставим запятую. Схема: ○, ○ и ○.</div>';
   h+='<div><div class="mh">Порядок синтаксического разбора</div>1. Подчеркни главные члены.<br>2. Подчеркни второстепенные.<br>3. Над каждым словом надпиши часть речи: <b>сущ., прил., гл., мест., нар., предл., с. (союз), част.</b><br>4. В скобках запиши характеристику.<br>5. Составь схему.</div>';
   $("memoBody").innerHTML=h;})();
