@@ -514,7 +514,7 @@ var STAGES=[
   {t:"Вы пойдёте завтра в театр?",a:"vop",r:"S кто?|P0 что сделаете?|A1 когда?|^4|A1 куда?",p:"m v n p s"},
   {t:"Мы весело купались и загорали!",a:"pov",r:"S кто?|A2 как?|P*0 что делали?|-|P*0 что делали?",p:"m n v c v"},
   {t:"Дети бегали, прыгали, кувыркались.",a:"pov",r:"S кто?|P*0 что делали?|P*0 что делали?|P*0 что делали?",p:"s v v v"},
-  {t:"Пушистый снег укрыл поля.",a:"pov",r:"D1 какой?|S что?|P1 что сделал?|O2 что?",p:"a s v s"},
+  {t:"Ранним утром выпал снег.",a:"pov",r:"D1 каким?|A2 когда?|P3 что сделал?|S что?",p:"a s v s"},
   {t:"Ты видел зимой снегиря?",a:"vop",r:"S кто?|P0 что делал?|A1 когда?|O1 кого?",p:"m v n s"},
   {t:"Весело звенят ручьи!",a:"pov",r:"A1 как?|P2 что делают?|S что?",p:"n v s"},
   {t:"Мы читали интересную книгу.",a:"pov",r:"S кто?|P0 что делали?|D3 какую?|O1 что?",p:"m v a s"},
@@ -894,13 +894,21 @@ function drawPos(){var c=$("ctl");c.innerHTML="";ptool=null;st.phase="pos";
 function pickPos(x){if(st.phase!=="pos")return;ptool=x;helperOff();
   [].forEach.call(document.querySelectorAll(".tool.pt"),function(b){b.classList.toggle("on",b.dataset.p===x);});
   fb("Выбрано: "+POS[x][1]+". Нажми на слово.","n");}
+/* «утром, зимой…»: наречие или существительное — по трём шагам методики */
+var TADV={"утром":["утро","утра","ранним утром"],"вечером":["вечер","вечера","поздним вечером"],"днём":["день","дня","жарким днём"],"ночью":["ночь","ночи","тёмной ночью"],
+  "летом":["лето","лета","тёплым летом"],"зимой":["зима","зимы","снежной зимой"],"весной":["весна","весны","ранней весной"],"осенью":["осень","осени","золотой осенью"]};
+function timeWhy(S,j,ok){var w=low(S,j),c=S.pos[j],t=TADV[w];if(!t||(c!=="n"&&c!=="s"))return "";
+  var m=S.byI[S.W[j].main],h=m&&m.head>=0?low(S,m.head):"";
+  if(c==="n")return qq(w)+" — наречие"+(ok?": ":". Проверь: ")+(h?h+" (когда?) "+w+" — ":"")+"вопрос когда?, прилагательного к слову нет, слово не изменяется. Сравни: «"+t[2]+"» — уже существительное.";
+  var d=S.W.findIndex(function(x,i){var mm=S.byI[x.main];return mm&&mm.role==="D"&&mm.head===j;});
+  return qq(w)+" — здесь существительное: к нему есть прилагательное"+(d>=0?" «"+low(S,d)+"» ("+t[0]+" — каким? "+low(S,d)+")":"")+". Слово изменяется: "+t[0]+", "+t[1]+"… Сравни: «"+cap(w)+" выпал снег» — там наречие.";}
 function posClick(j){var S=st.S,w=low(S,j),c=S.pos[j];
   if(!ptool){fb("Сначала выбери справа часть речи.","n");[].forEach.call(document.querySelectorAll(".tool.pt"),function(b){b.classList.remove("blink");void b.offsetWidth;b.classList.add("blink");});return;}
   if(V.pos[j]){fb("Над этим словом уже написано: "+POS[V.pos[j]][1]+".","n");return;}
-  if(ptool!==c){err(j,qq(w)+" — это "+POS[c][1]+", а не "+POS[ptool][1]+": "+POS[c][2]+".",qq(w)+": выбрано «"+POS[ptool][0]+"», а это "+POS[c][1]);return;}
+  if(ptool!==c){err(j,timeWhy(S,j)||qq(w)+" — это "+POS[c][1]+", а не "+POS[ptool][1]+": "+POS[c][2]+".",qq(w)+": выбрано «"+POS[ptool][0]+"», а это "+POS[c][1]);return;}
   V.pos[j]=c;var e=V.refs[j].querySelector(".ps");e.textContent=POS[c][0];e.classList.remove("new");void e.offsetWidth;e.classList.add("new");good();
   var left=S.W.filter(function(x,i){return !V.pos[i];}).length;
-  if(left){fb("Верно! "+cap(qq(w))+" — "+POS[c][1]+".","");return;}
+  if(left){fb("Верно! "+(timeWhy(S,j,1)||cap(qq(w))+" — "+POS[c][1]+"."),"");return;}
   fb("Все части речи подписаны. Теперь дай характеристику предложения.","");ptool=null;
   [].forEach.call(document.querySelectorAll(".tool.pt"),function(b){b.classList.remove("on");});
   setTimeout(function(){if(st&&st.S===S)drawPass();},900);}
